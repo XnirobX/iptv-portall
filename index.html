@@ -1,1 +1,525 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPTV-Network by Nirob</title>
+  <style>
+    :root {
+      --bg-main: #0d1520;
+      --bg-card: #182332;
+      --bg-dark: #070c14;
+      --accent-green: #10a372;
+      --accent-green-hover: #0d8a60;
+      --accent-red: #dc143c;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #263549;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    /* Top Header */
+    header {
+      background-color: var(--bg-card);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+    }
+
+    .live-badge {
+      background: rgba(16, 163, 114, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 163, 114, 0.45);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Hero Section */
+    .hero-box {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .welcome-pill {
+      background-color: var(--bg-dark);
+      color: #ef4444;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      border: 1px solid #1e293b;
+    }
+
+    .hero-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .badges-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .badge-pair {
+      display: inline-flex;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .badge-left {
+      background: #05080f;
+      color: #e2e8f0;
+      padding: 6px 10px;
+    }
+
+    .badge-right {
+      background: var(--accent-red);
+      color: #ffffff;
+      padding: 6px 10px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-pill {
+      background-color: var(--accent-green);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .btn-pill:hover {
+      background-color: var(--accent-green-hover);
+    }
+
+    /* Notice Box */
+    .notice-card {
+      background: linear-gradient(180deg, #102428 0%, #0d1b20 100%);
+      border: 1px solid #1d4247;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .notice-heading {
+      color: #2dd4bf;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .notice-card p {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #27374b;
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background-color: var(--bg-card);
+      color: #cbd5e1;
+      border: 1px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #ffffff;
+    }
+
+    /* Playlist Section */
+    .section-box {
+      background-color: #131d2b;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .section-top h2 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .count-pill {
+      background: rgba(16, 163, 114, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 163, 114, 0.35);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .playlist-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .playlist-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .thumb-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      background-color: #0b1120;
+      display: block;
+    }
+
+    .card-content {
+      padding: 14px;
+    }
+
+    .title-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .tag-pill {
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .file-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-copy, .btn-dl {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-copy {
+      background-color: #4b5563;
+      color: #ffffff;
+    }
+
+    .btn-dl {
+      background-color: var(--accent-green);
+      color: #ffffff;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--accent-green);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🖥️ IPTV-Network by Nirob</div>
+    <div class="live-badge">Live Server</div>
+  </header>
+
+  <div class="container">
+    <!-- Hero -->
+    <div class="hero-box">
+      <div class="welcome-pill">WELCOME TO IPTV-NETWORK</div>
+      <div class="hero-title">IPTV PLAYER FOR MOBILE &amp; TV</div>
+
+      <div class="badges-wrap">
+        <div class="badges-row">
+          <div class="badge-pair"><span class="badge-left">PLATFORM</span><span class="badge-right">ANDROID</span></div>
+          <div class="badge-pair"><span class="badge-left">THEME</span><span class="badge-right">RED &amp; BLACK</span></div>
+        </div>
+        <div class="badges-row">
+          <div class="badge-pair"><span class="badge-left">RELEASE</span><span class="badge-right">V1.0</span></div>
+        </div>
+      </div>
+
+      <div class="cta-group">
+        <div class="cta-row">
+          <a href="#playlist-section" class="btn-pill">⬇ DOWNLOAD APK</a>
+          <a href="#playlist-section" class="btn-pill">⬇ PREMIUM M3U-IPTV</a>
+        </div>
+        <a href="#playlist-section" class="btn-pill">🚀 Upcoming APK 2</a>
+      </div>
+    </div>
+
+    <!-- Notice -->
+    <div class="notice-card">
+      <div class="notice-heading">📢 গুরুত্বপূর্ণ নোটিশ</div>
+      <p>
+        স্বাগতম! আপনারা সবাই কোনো রকম বিরক্তিকর অ্যাড, পপ-আপ কিংবা অ্যাডাল্ট বা জুয়ার বিজ্ঞাপন ছাড়াই সরাসরি সব আপডেট করা ফাইল ও লিংক কোনো ঝামেলা ছাড়াই সংগ্রহ করতে পারবেন।
+      </p>
+      <p>
+        <strong>বিশেষ দ্রষ্টব্য:</strong> এই সাইটের সমস্ত ফাইল/লিংক শুধুমাত্র ব্যক্তিগতভাবে ব্যবহারের অনুমতি দেয়। আরও আপডেট পেতে আমাদের সাথে যুক্ত থাকতে পারেন।
+      </p>
+      <p>ধন্যবাদ,<br><strong>নিরব</strong></p>
+
+      <div class="social-row">
+        <a href="#" class="social-btn" title="Facebook">f</a>
+        <a href="#" class="social-btn" title="WhatsApp">W</a>
+        <a href="#" class="social-btn" title="GitHub">G</a>
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button class="tab-btn active" onclick="filterItems('All', this)">All</button>
+      <button class="tab-btn" onclick="filterItems('Auto Update', this)">Auto Update</button>
+      <button class="tab-btn" onclick="filterItems('IPTV-NETWORK', this)">IPTV-NETWORK</button>
+      <button class="tab-btn" onclick="filterItems('Sports', this)">Sports</button>
+      <button class="tab-btn" onclick="filterItems('BDIX', this)">BDIX</button>
+    </div>
+
+    <!-- Playlists -->
+    <div class="section-box" id="playlist-section">
+      <div class="section-top">
+        <h2>📁 Available Playlist Files</h2>
+        <span class="count-pill" id="activeTabText">All</span>
+      </div>
+      <div id="cardsList"></div>
+    </div>
+  </div>
+
+  <div id="toast">✅ লিংক কপি হয়েছে!</div>
+
+  <script>
+    const items = [
+      {
+        title: "IPTV Auto Update Playlist",
+        fileName: "auto.m3u",
+        tag: "Auto Update",
+        image: "https://via.placeholder.com/640x280/0f172a/38bdf8?text=IPTV+AUTO+UPDATE",
+        url: "https://example.com/auto.m3u"
+      },
+      {
+        title: "Auto Update Playlist 2",
+        fileName: "playlist.m3u",
+        tag: "Auto Update",
+        image: "https://via.placeholder.com/640x280/1e293b/60a5fa?text=AUTO+UPDATE+PLAYLIST",
+        url: "https://example.com/playlist.m3u"
+      },
+      {
+        title: "World Dedicated Sports Server",
+        fileName: "sports-link.m3u",
+        tag: "Sports",
+        image: "https://via.placeholder.com/640x280/064e3b/34d399?text=SPORTS+LIVE+IPTV",
+        url: "https://example.com/sports-link.m3u"
+      },
+      {
+        title: "BDIX Fast IPTV Server",
+        fileName: "bdix-server.m3u",
+        tag: "BDIX",
+        image: "https://via.placeholder.com/640x280/172554/93c5fd?text=BDIX+FAST+SERVER",
+        url: "https://example.com/bdix-server.m3u"
+      }
+    ];
+
+    function renderCards(selectedTag = "All") {
+      const list = document.getElementById("cardsList");
+      list.innerHTML = "";
+
+      const filtered = selectedTag === "All"
+        ? items
+        : items.filter(item => item.tag === selectedTag);
+
+      filtered.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "playlist-card";
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" class="thumb-img" />
+          <div class="card-content">
+            <div class="title-line">
+              <div class="card-title">📺 ${item.title}</div>
+              <span class="tag-pill">${item.tag}</span>
+            </div>
+            <div class="file-label">ফাইল: ${item.fileName}</div>
+            <div class="btn-grid">
+              <button class="btn-copy" onclick="copyUrl('${item.url}')">🔗 Copy Link</button>
+              <a href="${item.url}" download="${item.fileName}" class="btn-dl">📥 Download</a>
+            </div>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function filterItems(tag, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("activeTabText").innerText = tag;
+      renderCards(tag);
+    }
+
+    function copyUrl(url) {
+      navigator.clipboard.writeText(url).then(() => {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => {
+          toast.style.display = "none";
+        }, 2000);
+      });
+    }
+
+    renderCards("All");
+  </script>
+</body>
+</html>
 
