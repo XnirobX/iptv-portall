@@ -61,6 +61,18 @@
       border-radius: 20px;
       font-size: 0.78rem;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .green-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      display: inline-block;
     }
 
     .container {
@@ -373,7 +385,7 @@
 
   <header>
     <div class="logo">🖥️ IPTV-Network by Nirob</div>
-    <div class="live-badge">Live Server</div>
+    <div class="live-badge"><span class="green-dot"></span>Live Server</div>
   </header>
 
   <div class="container">
@@ -446,28 +458,28 @@
         title: "IPTV Auto Update Playlist",
         fileName: "auto.m3u",
         tag: "Auto Update",
-        image: "https://via.placeholder.com/640x280/0f172a/38bdf8?text=IPTV+AUTO+UPDATE",
+        image: "https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=800&q=80",
         url: "https://example.com/auto.m3u"
       },
       {
         title: "Auto Update Playlist 2",
         fileName: "playlist.m3u",
         tag: "Auto Update",
-        image: "https://via.placeholder.com/640x280/1e293b/60a5fa?text=AUTO+UPDATE+PLAYLIST",
+        image: "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=800&q=80",
         url: "https://example.com/playlist.m3u"
       },
       {
         title: "World Dedicated Sports Server",
         fileName: "sports-link.m3u",
         tag: "Sports",
-        image: "https://via.placeholder.com/640x280/064e3b/34d399?text=SPORTS+LIVE+IPTV",
+        image: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=800&q=80",
         url: "https://example.com/sports-link.m3u"
       },
       {
         title: "BDIX Fast IPTV Server",
         fileName: "bdix-server.m3u",
         tag: "BDIX",
-        image: "https://via.placeholder.com/640x280/172554/93c5fd?text=BDIX+FAST+SERVER",
+        image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
         url: "https://example.com/bdix-server.m3u"
       }
     ];
@@ -522,4 +534,3 @@
   </script>
 </body>
 </html>
-
